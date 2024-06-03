@@ -10,3 +10,29 @@ Currently, different extensions that define or use the gender field for FE users
 | `feuserextrafields`  | field provider    | 99              | 0      | 1    | 2               | https://github.com/oliverklee/ext-feuserextrafields/blob/main/Resources/Private/Language/locallang.xlf#L15 |
 | `onetimeaccount`     | self-registration | 99              | 0      | 1    | 2               | https://github.com/oliverklee/ext-onetimeaccount/blob/main/Resources/Private/Language/locallang.xlf#L36 |
 
+# Why these extensions affect each other
+
+Self-registration extensions that define additional FE user fields are "providers" for these fields. They are usually used in combination with other "consuming" extensions (e.g., the seminars extension that has a CSV export for event registrations) that rely on the values of these fields having special meanings.
+
+# Problems with the current situation
+
+- If a site switches from one self-registration extension to another, the existing users might get an unwanted gender change (at least in the backend).
+- "Consuming" extensions that rely on the gender value schema can only work in conjunction with certain self-registration extensions, but not with others.
+- If the default value for the gender field in the BE is something other than "no gender set", FE users might have the incorrect gender set.
+- According to a German court decision, persons need to be able to provide "diverse" as their gender.
+
+# Proposed solution
+
+## Why have a gender field in the first place?
+
+Nowadays, forms should try to avoid having a gender field and use a salutation field instead (or none at all).
+
+However, there are cases (mostly for API usage) where providing a gender for users still is required. For those cases, we need a machine-readable, interoperable gender field.
+
+## Criteria for a proposed solution
+
+1. Provide a "no gender set" value and make it the default.
+2. Provide a "diverse" gender value.
+3. The new values must not overlap with the old values so that upgrade wizards can clearly recognized whether an FE user record has already been migrated, has not been migrated yet, or has been newly created.
+4. The new values must not be language-specific in order to allow conversion for APIs and in order to allow localized output.
+5. The values should be the same across as many extensions as possible.
