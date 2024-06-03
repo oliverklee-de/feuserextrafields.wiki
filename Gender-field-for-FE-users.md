@@ -36,3 +36,25 @@ However, there are cases (mostly for API usage) where providing a gender for use
 3. The new values must not overlap with the old values so that upgrade wizards can clearly recognized whether an FE user record has already been migrated, has not been migrated yet, or has been newly created.
 4. The new values must not be language-specific in order to allow conversion for APIs and in order to allow localized output.
 5. The values should be the same across as many extensions as possible.
+
+## Proposed values
+
+Switch the gender field from an integer to a string (so that the intuitive default value for that type can mean "no gender provided") and use these values:
+
+| value        | meaning            |
+|--------------|--------------------|
+| empty string | no gender provided |
+| f            | female             |
+| m            | male               |
+| d            | diverse            |
+
+## How to ensure consistency between the extensions
+
+## Upgrade wizards
+
+1. check if there are any users with an numeric gender value 0, 1, 2 or 99.
+2. if so, convert only those according to the table
+
+These wizards should be repeatable.
+
+If the field gets added to the core, the upgrade wizard should only be active in V13 installations, not in V11 or V12.
