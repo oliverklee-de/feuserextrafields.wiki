@@ -50,6 +50,12 @@ Switch the gender field from an integer to a string (so that the intuitive defau
 
 ## How to ensure consistency between the extensions
 
+I see these possible approaches:
+
+- [add the field to the Core](https://review.typo3.org/c/Packages/TYPO3.CMS/+/84441) (for V13 and up) - this would technically enforce this
+- use the `feuserextrafields` extension as the "one source of truth" for the gender field and add it as a dependency to the other extensions
+- have an agreement (between the extension authors), but do not enforce the values technically
+
 ## Upgrade wizards
 
 1. check if there are any users with an numeric gender value 0, 1, 2 or 99.
